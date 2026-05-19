@@ -1,0 +1,2361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Módulo Zero — Turma FN</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,800;1,900&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* =====================================================================
+     MÓDULO ZERO — TURMA FN
+     Sistema de design v1 — Maio 2026
+     ===================================================================== */
+
+  :root {
+    /* Cores — preto quente, creme, dourados, acentos */
+    --ink:        #0A0907;   /* preto profundo quente */
+    --ink-2:      #14110D;   /* preto secundário */
+    --ink-soft:   #2A2520;   /* texto corpo principal */
+    --ink-mid:    #5C544A;   /* texto secundário */
+    --ink-low:    #8C8377;   /* texto terciário / metadados */
+
+    --cream:      #F6EFE1;   /* fundo miolo */
+    --cream-2:    #FBF6EA;   /* alternativa mais clara */
+    --paper:      #FCFAF4;   /* paper / quase branco quente */
+
+    --gold:       #C9A227;   /* JFN primário */
+    --gold-deep:  #8C6F12;   /* dourado escuro p/ texto em fundo claro */
+    --gold-soft:  #E8D9A8;   /* champagne */
+    --gold-glow:  #F1D880;   /* highlight metálico */
+    --gold-ink:   #3B2E08;   /* dourado quase preto */
+
+    --clay:       #8B3A1F;   /* warning terracota */
+    --clay-soft:  #F3DCCC;   /* warning fundo */
+    --moss:       #4A6B3D;
+    --bingx:      #2F66F2;   /* azul BingX — uso restrito */
+    --bingx-soft: #E4ECFE;
+
+    --rule:       #D9CFB6;   /* linhas em fundo creme */
+    --rule-dark:  #2A2316;   /* linhas em fundo preto */
+
+    /* Tipografia */
+    --t-display-sans: "Archivo", sans-serif;     /* hero escuro, trader premium */
+    --t-display-serif: "Instrument Serif", serif;/* editorial, claro, italic */
+    --t-body: "Manrope", sans-serif;
+    --t-mono: "JetBrains Mono", monospace;
+  }
+
+  /* ===== Print setup ===== */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @media print {
+    body { background: white !important; }
+    .stack { gap: 0 !important; padding: 0 !important; }
+    .page { box-shadow: none !important; break-after: page; page-break-after: always; }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .note-bar { display: none !important; }
+  }
+
+  /* ===== Screen container ===== */
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #1c1a17;
+    font-family: var(--t-body);
+    color: var(--ink-soft);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 32px 16px 64px;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.55), 0 8px 24px -8px rgba(0,0,0,0.45);
+    color: var(--ink-soft);
+    background: var(--cream);
+  }
+  .page.dark {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  /* ===========================================================
+     Designer notes bar — visível na tela, oculto no print
+     =========================================================== */
+  .note-bar {
+    width: min(210mm, 100%);
+    background: #232019;
+    border: 1px solid #3a342a;
+    border-radius: 8px;
+    padding: 18px 22px;
+    color: #d9cfb6;
+    font-family: var(--t-body);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .note-bar h4 {
+    margin: 0 0 6px;
+    font-family: var(--t-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .note-bar code {
+    font-family: var(--t-mono);
+    color: var(--gold-glow);
+    font-size: 11px;
+  }
+
+  /* ===========================================================
+     CAPA
+     =========================================================== */
+  .cover {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 24mm 22mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  /* Glow radial sutil no centro */
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 52%, rgba(201,162,39,0.18), rgba(201,162,39,0.04) 45%, transparent 70%),
+      radial-gradient(ellipse 50% 30% at 50% 52%, rgba(241,216,128,0.12), transparent 60%);
+    pointer-events: none;
+  }
+  /* Textura sutil de grão (dotted) */
+  .cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(201,162,39,0.07) 1px, transparent 1px);
+    background-size: 4px 4px;
+    mix-blend-mode: screen;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  /* Cantoneiras estilo certificado */
+  .corner {
+    position: absolute;
+    width: 28mm;
+    height: 28mm;
+    border-color: var(--gold);
+    border-style: solid;
+    border-width: 0;
+    z-index: 2;
+  }
+  .corner.tl { top: 10mm; left: 10mm; border-top-width: 1px; border-left-width: 1px; }
+  .corner.tr { top: 10mm; right: 10mm; border-top-width: 1px; border-right-width: 1px; }
+  .corner.bl { bottom: 10mm; left: 10mm; border-bottom-width: 1px; border-left-width: 1px; }
+  .corner.br { bottom: 10mm; right: 10mm; border-bottom-width: 1px; border-right-width: 1px; }
+
+  .cover-top, .cover-mid, .cover-bottom { position: relative; z-index: 3; }
+
+  /* Header da capa */
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .cover-wordmark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cover-wordmark .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(201,162,39,0.7);
+  }
+  .cover-wordmark .label {
+    font-family: var(--t-mono);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .cover-meta {
+    font-family: var(--t-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    text-align: right;
+    line-height: 1.7;
+    opacity: 0.85;
+  }
+  .cover-meta b { color: var(--gold); font-weight: 500; }
+
+  /* Logo JFN — imagem oficial */
+  .logo-jfn {
+    width: 56mm;
+    height: 56mm;
+    margin: 0 auto 6mm;
+    display: block;
+    position: relative;
+    z-index: 4;
+    /* Glow dourado por trás */
+    filter: drop-shadow(0 0 18px rgba(201,162,39,0.35));
+  }
+
+  /* Bloco central */
+  .cover-mid {
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 4mm;
+  }
+  .cover-eyebrow {
+    font-family: var(--t-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14mm;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+  }
+  .cover-eyebrow::before, .cover-eyebrow::after {
+    content: "";
+    width: 24px; height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .cover-title {
+    font-family: var(--t-display-sans);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 96px;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: var(--cream);
+    margin: 0;
+    text-shadow: 0 2px 24px rgba(201,162,39,0.18);
+  }
+  .cover-title .gold-line {
+    display: block;
+    background: linear-gradient(180deg, #F1D880 0%, #C9A227 55%, #8C6F12 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .cover-rule {
+    width: 18mm;
+    height: 1px;
+    background: var(--gold);
+    margin: 12mm auto 8mm;
+    position: relative;
+  }
+  .cover-rule::before, .cover-rule::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translateY(-50%);
+  }
+  .cover-rule::before { left: -10px; }
+  .cover-rule::after { right: -10px; }
+
+  .cover-subtitle {
+    font-family: var(--t-display-serif);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.35;
+    color: var(--gold-soft);
+    max-width: 110mm;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+
+  /* Stats row */
+  .cover-stats {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-top: 18mm;
+  }
+  .cover-stat {
+    padding: 0 18px;
+    border-right: 1px solid rgba(217,207,182,0.18);
+    text-align: center;
+  }
+  .cover-stat:last-child { border-right: none; }
+  .cover-stat .num {
+    font-family: var(--t-display-sans);
+    font-weight: 800;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .cover-stat .lbl {
+    font-family: var(--t-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-low);
+    margin-top: 6px;
+  }
+
+  /* Footer da capa */
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .cover-bottom-left {
+    font-family: var(--t-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    opacity: 0.7;
+    line-height: 1.8;
+  }
+  .cover-bottom-left b { color: var(--gold); font-weight: 500; opacity: 1; }
+  .cover-partnership {
+    text-align: right;
+  }
+  .cover-partnership .by {
+    font-family: var(--t-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-low);
+    margin-bottom: 6px;
+  }
+  .cover-partnership .who {
+    font-family: var(--t-display-serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--cream);
+  }
+  .cover-partnership .who .x {
+    color: var(--gold);
+    margin: 0 6px;
+  }
+
+  /* ===========================================================
+     PÁGINAS CLARAS (miolo)
+     =========================================================== */
+  .light {
+    background: var(--cream);
+    color: var(--ink-soft);
+    padding: 24mm 22mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header de página (folio + breadcrumb) */
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 6mm;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 12mm;
+  }
+  .page-header .crumb {
+    font-family: var(--t-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-low);
+  }
+  .page-header .crumb b { color: var(--gold-deep); font-weight: 500; }
+  .page-header .folio {
+    font-family: var(--t-display-sans);
+    font-weight: 800;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--gold-deep);
+    line-height: 1;
+  }
+
+  /* Eyebrow + title block */
+  .section-eyebrow {
+    font-family: var(--t-mono);
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 8mm;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-eyebrow::before {
+    content: "";
+    width: 18px; height: 1px;
+    background: var(--gold);
+  }
+
+  h1.editorial {
+    font-family: var(--t-display-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 58px;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin: 0 0 14mm;
+    max-width: 175mm;
+    text-wrap: balance;
+  }
+  h1.editorial .gold { color: var(--gold-deep); }
+
+  .lede {
+    font-family: var(--t-body);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 140mm;
+    font-weight: 400;
+    margin: 0 0 6mm;
+  }
+
+  p.body {
+    font-family: var(--t-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 0 4mm;
+    max-width: 155mm;
+  }
+  p.body strong { color: var(--ink); font-weight: 600; }
+  p.body.lede-strong {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 6mm;
+  }
+  p.body.lede-strong em {
+    font-family: var(--t-display-serif);
+    font-style: italic;
+    color: var(--gold-deep);
+    font-weight: 400;
+  }
+
+  /* Lista de chamadas com seta dourada */
+  .arrow-list {
+    list-style: none;
+    padding: 0;
+    margin: 6mm 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4mm;
+  }
+  .arrow-list li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 4.5mm 6mm;
+    background: var(--cream-2);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    font-family: var(--t-body);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .arrow-list li .arrow {
+    font-family: var(--t-display-sans);
+    font-weight: 800;
+    font-style: italic;
+    color: var(--gold-deep);
+    font-size: 18px;
+    line-height: 1;
+    margin-top: 1px;
+  }
+  .arrow-list li b { color: var(--ink); font-weight: 700; }
+
+  /* "Bora?" hero finale */
+  .bora-finale {
+    margin: 8mm 0 0;
+    display: flex;
+    align-items: baseline;
+    gap: 6mm;
+  }
+  .bora-finale .bora {
+    font-family: var(--t-display-serif);
+    font-style: italic;
+    font-size: 110px;
+    line-height: 0.85;
+    color: var(--gold-deep);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .bora-finale .bora-meta {
+    flex: 1;
+    border-top: 1px solid var(--rule);
+    padding-top: 5mm;
+    font-family: var(--t-body);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-mid);
+  }
+  .bora-finale .bora-meta b { color: var(--ink); font-weight: 600; }
+
+  /* Quote mark decorativo no canto */
+  .quote-mark {
+    position: absolute;
+    top: 18mm;
+    right: 18mm;
+    font-family: var(--t-display-serif);
+    font-style: italic;
+    font-size: 140px;
+    color: var(--gold);
+    opacity: 0.08;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ===========================================================
+     SECTION DIVIDER (escuro, separador de Passo)
+     =========================================================== */
+  .divider {
+    padding: 22mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .divider::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 30% 60%, rgba(201,162,39,0.16), transparent 60%);
+    pointer-events: none;
+  }
+  .divider > * { position: relative; z-index: 2; }
+  .divider-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .divider-eyebrow {
+    font-family: var(--t-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .divider-folio {
+    font-family: var(--t-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    opacity: 0.7;
+  }
+  .divider-mid {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6mm;
+    margin-top: 8mm;
+  }
+  .step-bignum {
+    font-family: var(--t-display-sans);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 240px;
+    line-height: 0.82;
+    background: linear-gradient(180deg, #F1D880 0%, #C9A227 55%, #6E5510 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.05em;
+    flex-shrink: 0;
+    text-shadow: 0 4px 24px rgba(201,162,39,0.25);
+  }
+  .divider-title-block { flex: 1; padding-left: 2mm; }
+  .divider-tag {
+    font-family: var(--t-mono);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 5mm;
+  }
+  .divider-title {
+    font-family: var(--t-display-sans);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 54px;
+    line-height: 0.95;
+    color: var(--cream);
+    letter-spacing: -0.025em;
+    margin: 0 0 7mm;
+    text-wrap: balance;
+  }
+  .divider-sub {
+    font-family: var(--t-display-serif);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--gold-soft);
+    max-width: 110mm;
+    line-height: 1.35;
+    margin: 0;
+  }
+  .divider-bottom {
+    border-top: 1px solid var(--rule-dark);
+    padding-top: 6mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10mm;
+  }
+  .toc-list {
+    display: flex;
+    gap: 8mm;
+    flex-wrap: wrap;
+  }
+  .toc-list .toc-item {
+    font-family: var(--t-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    opacity: 0.85;
+  }
+  .toc-list .toc-item b {
+    color: var(--gold);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--t-display-sans);
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-size: 16px;
+  }
+
+  /* ===========================================================
+     STEP CARD numbered (em fundo claro)
+     =========================================================== */
+  .steps {
+    margin: 5mm 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .step-card {
+    display: grid;
+    grid-template-columns: 16mm 1fr;
+    gap: 6mm;
+    padding: 5mm 0;
+    border-top: 1px solid var(--rule);
+  }
+  .step-card:first-child { border-top: 0; padding-top: 2mm; }
+  .step-card .num {
+    font-family: var(--t-display-sans);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--gold-deep);
+    letter-spacing: -0.025em;
+  }
+  .step-card .step-content h3 {
+    font-family: var(--t-body);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 4px 0 2mm;
+    line-height: 1.3;
+  }
+  .step-card .step-content p {
+    font-family: var(--t-body);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .step-card .step-content p + p { margin-top: 2mm; }
+  .step-card .step-content p strong { color: var(--ink); font-weight: 600; }
+
+  /* ===========================================================
+     CALLOUT BOXES (dica, atenção, crítico, tempo)
+     =========================================================== */
+  .callout {
+    margin: 4mm 0;
+    padding: 4.5mm 6mm 4.5mm 14mm;
+    border-radius: 4px;
+    position: relative;
+    font-family: var(--t-body);
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .callout .icon {
+    position: absolute;
+    left: 5mm;
+    top: 4mm;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .callout .ctitle {
+    display: block;
+    font-family: var(--t-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 2mm;
+    font-weight: 500;
+  }
+  .callout p { margin: 0; }
+  .callout p + p { margin-top: 2mm; }
+  .callout strong { font-weight: 700; }
+
+  .callout.tip {
+    background: var(--gold-soft);
+    border-left: 2px solid var(--gold);
+    color: #3B2E08;
+  }
+  .callout.tip .ctitle { color: var(--gold-deep); }
+
+  .callout.warn {
+    background: var(--clay-soft);
+    border-left: 2px solid var(--clay);
+    color: #4a200f;
+  }
+  .callout.warn .ctitle { color: var(--clay); }
+
+  .callout.time {
+    background: var(--cream-2);
+    border: 1px solid var(--rule);
+    border-left: 2px solid var(--gold);
+    color: var(--ink-soft);
+  }
+  .callout.time .ctitle { color: var(--gold-deep); }
+
+  .callout.crit {
+    background: var(--ink);
+    color: var(--cream);
+    border-left: 2px solid var(--gold);
+  }
+  .callout.crit .ctitle { color: var(--gold); }
+  .callout.crit strong { color: var(--gold-glow); }
+
+  /* ===========================================================
+     SCREENSHOT PLACEHOLDER
+     =========================================================== */
+  .shot {
+    background:
+      repeating-linear-gradient(135deg,
+        rgba(201,162,39,0.05) 0 8px,
+        rgba(201,162,39,0.10) 8px 16px);
+    background-color: #ECE3CE;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    height: 56mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 3mm;
+    margin: 4mm 0;
+    position: relative;
+  }
+  .shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 3px rgba(252,250,244,0.55);
+    pointer-events: none;
+  }
+  .shot .label {
+    font-family: var(--t-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    background: var(--paper);
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    z-index: 1;
+  }
+  .shot .label b { color: var(--gold-deep); font-weight: 600; }
+  .shot.tall { height: 80mm; }
+  .shot.short { height: 38mm; }
+  .shot.mobile { height: 90mm; max-width: 60mm; margin-left: auto; margin-right: auto; }
+
+  /* Variant com imagem real plugada */
+  .shot.filled {
+    background: transparent;
+    padding: 0;
+    overflow: visible;
+    height: auto;
+    border: 0;
+    display: block;
+  }
+  .shot.filled::after { display: none; }
+  .shot.filled img {
+    width: 100%;
+    display: block;
+    border-radius: 5px;
+    border: 1px solid var(--rule);
+    background: var(--ink);
+  }
+  .shot.filled .shot-caption {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 3mm 0 0;
+    font-family: var(--t-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    line-height: 1.4;
+  }
+  .shot.filled .shot-caption::before {
+    content: "";
+    width: 14px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+    transform: translateY(-3px);
+  }
+  .shot.filled .shot-caption b { color: var(--gold-deep); font-weight: 600; }
+
+  /* Compact variant centraliza e limita largura */
+  .shot.filled.compact {
+    max-width: 105mm;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Step card com imagem lateral (text ícone | conteúdo | figura) */
+  .step-card.with-img {
+    grid-template-columns: 16mm 1fr 50mm;
+    align-items: start;
+  }
+  .step-card.with-img .step-figure {
+    align-self: start;
+  }
+  .step-card.with-img .step-figure img {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: var(--ink);
+  }
+  .step-card.with-img .step-figure figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 2mm 0 0;
+    font-family: var(--t-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    line-height: 1.35;
+  }
+  .step-card.with-img .step-figure figcaption::before {
+    content: "";
+    width: 10px;
+    height: 1px;
+    background: var(--gold);
+    transform: translateY(-3px);
+    flex-shrink: 0;
+  }
+  .step-card.with-img .step-figure figcaption b { color: var(--gold-deep); font-weight: 600; }
+
+  /* ===========================================================
+     TABLES
+     =========================================================== */
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--t-body);
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 4mm 0;
+  }
+  .tbl thead th {
+    font-family: var(--t-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 3mm 4mm;
+    color: var(--gold-deep);
+    border-bottom: 1px solid var(--gold);
+    font-weight: 500;
+  }
+  .tbl tbody td {
+    padding: 4mm 4mm;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft);
+  }
+  .tbl tbody tr:last-child td { border-bottom: 0; }
+  .tbl tbody td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+    width: 30%;
+  }
+  .tbl tbody td b { color: var(--ink); }
+
+  /* Risk config table (CopyTrading) — emphasizes "recommendation" column */
+  .tbl.risk tbody td:nth-child(2) {
+    font-family: var(--t-display-sans);
+    font-style: italic;
+    font-weight: 800;
+    color: var(--gold-deep);
+    font-size: 15px;
+    white-space: nowrap;
+    width: 30%;
+  }
+
+  /* ===========================================================
+     MISSION CARDS
+     =========================================================== */
+  .mission-banner {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 6px;
+    padding: 7mm 8mm;
+    margin: 4mm 0 6mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6mm;
+    position: relative;
+    overflow: hidden;
+  }
+  .mission-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 100% 50%, rgba(201,162,39,0.22), transparent 60%);
+    pointer-events: none;
+  }
+  .mission-banner > * { position: relative; }
+  .mission-banner .mb-label {
+    font-family: var(--t-mono);
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3mm;
+  }
+  .mission-banner .mb-title {
+    font-family: var(--t-display-serif);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.2;
+    color: var(--cream);
+    max-width: 95mm;
+    margin: 0;
+  }
+  .mission-banner .mb-prize {
+    font-family: var(--t-display-sans);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 64px;
+    line-height: 0.9;
+    background: linear-gradient(180deg, #F1D880 0%, #C9A227 60%, #8C6F12 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.03em;
+    text-align: right;
+  }
+  .mission-banner .mb-prize .unit {
+    font-size: 14px;
+    font-family: var(--t-mono);
+    font-style: normal;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    -webkit-text-fill-color: var(--gold);
+    background: none;
+    display: block;
+    margin-top: 2px;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  .missions {
+    display: flex;
+    flex-direction: column;
+    gap: 3mm;
+    margin: 4mm 0;
+  }
+  .mission-card {
+    display: grid;
+    grid-template-columns: 12mm 1fr 32mm;
+    gap: 5mm;
+    align-items: center;
+    padding: 5mm 6mm;
+    background: var(--cream-2);
+    border: 1px solid var(--rule);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+  }
+  .mission-card .m-num {
+    font-family: var(--t-display-sans);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 38px;
+    line-height: 1;
+    color: var(--gold);
+    letter-spacing: -0.02em;
+  }
+  .mission-card .m-body h4 {
+    font-family: var(--t-body);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 1.5mm;
+  }
+  .mission-card .m-body p {
+    font-family: var(--t-body);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--ink-mid);
+    margin: 0;
+  }
+  .mission-card .m-prize {
+    text-align: right;
+    font-family: var(--t-display-sans);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--gold-deep);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .mission-card .m-prize .unit {
+    font-size: 9.5px;
+    font-family: var(--t-mono);
+    font-style: normal;
+    letter-spacing: 0.18em;
+    color: var(--gold-deep);
+    display: block;
+    margin-top: 3px;
+    font-weight: 500;
+  }
+
+  /* ===========================================================
+     FAQ GRID
+     =========================================================== */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7mm 9mm;
+    margin: 4mm 0;
+  }
+  .faq-item .q {
+    font-family: var(--t-body);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 2mm;
+    line-height: 1.35;
+    display: flex;
+    gap: 6px;
+  }
+  .faq-item .q::before {
+    content: "P.";
+    font-family: var(--t-display-sans);
+    font-style: italic;
+    color: var(--gold-deep);
+    font-weight: 900;
+    font-size: 14px;
+    flex-shrink: 0;
+    line-height: 1.2;
+  }
+  .faq-item .a {
+    font-family: var(--t-body);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+    display: flex;
+    gap: 6px;
+  }
+  .faq-item .a::before {
+    content: "R.";
+    font-family: var(--t-display-sans);
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 900;
+    font-size: 13px;
+    flex-shrink: 0;
+    line-height: 1.3;
+  }
+
+  /* ===========================================================
+     TIMELINE (sessão de onboarding)
+     =========================================================== */
+  .timeline {
+    margin: 5mm 0;
+    border-top: 1px solid var(--rule);
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 38mm 1fr;
+    gap: 6mm;
+    padding: 6mm 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tl-stage {
+    font-family: var(--t-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    padding-top: 2px;
+  }
+  .tl-stage b {
+    font-family: var(--t-display-sans);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 36px;
+    letter-spacing: -0.025em;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 2mm;
+  }
+  .tl-stage .time {
+    color: var(--ink-low);
+    display: block;
+    margin-top: 2mm;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+  }
+  .tl-body h4 {
+    font-family: var(--t-body);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 2mm;
+    line-height: 1.3;
+  }
+  .tl-body p {
+    font-family: var(--t-body);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ===========================================================
+     SUBSECTION HEADING (within step pages)
+     =========================================================== */
+  .subheading {
+    font-family: var(--t-display-serif);
+    font-style: italic;
+    font-size: 24px;
+    color: var(--ink);
+    margin: 6mm 0 3mm;
+    line-height: 1.2;
+    font-weight: 400;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .subheading .num {
+    color: var(--gold-deep);
+    font-family: var(--t-display-sans);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+
+  /* "URL chip" inline */
+  .url-chip {
+    display: inline-block;
+    font-family: var(--t-mono);
+    font-size: 12px;
+    background: var(--ink);
+    color: var(--gold);
+    padding: 6px 12px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+    margin: 2mm 0;
+    word-break: break-all;
+  }
+
+  /* Placeholder marker (where Marcos will fill in) */
+  .ph {
+    font-family: var(--t-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    background: rgba(201,162,39,0.14);
+    border: 1px dashed var(--gold-deep);
+    color: var(--gold-deep);
+    padding: 1px 6px;
+    border-radius: 3px;
+    display: inline-block;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Support contacts strip (dark on light page) */
+  .contact-strip {
+    margin: 4mm 0;
+    padding: 5mm 6mm;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .contact-strip .ico { color: var(--gold); font-size: 16px; line-height: 1.2; }
+  .contact-strip .b1 {
+    font-family: var(--t-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2mm;
+  }
+  .contact-strip .b2 {
+    font-family: var(--t-body);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  /* Disclaimer page */
+  .disclaimer {
+    /* usa padding padrão do .light — 24mm 22mm — pra alinhar com as outras páginas */
+  }
+  .disclaimer h1 {
+    font-family: var(--t-display-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.05;
+    color: var(--ink);
+    margin: 0 0 8mm;
+    letter-spacing: -0.01em;
+    max-width: 150mm;
+    text-wrap: balance;
+  }
+  .disclaimer h1 .gold { color: var(--gold-deep); }
+  .disclaimer p {
+    font-family: var(--t-body);
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin: 0 0 4mm;
+    max-width: 160mm;
+  }
+  .disclaimer p strong { color: var(--ink); }
+
+  /* Final pull-quote "Em resumo" — fecha o doc com peso editorial */
+  .em-resumo {
+    margin: 10mm 0 0;
+    padding: 8mm 9mm 9mm;
+    background: var(--cream-2);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    position: relative;
+  }
+  .em-resumo .er-eyebrow {
+    font-family: var(--t-mono);
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 4mm;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .em-resumo .er-eyebrow::before {
+    content: "";
+    width: 14px; height: 1px;
+    background: var(--gold);
+  }
+  .em-resumo .er-body {
+    font-family: var(--t-display-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0;
+    max-width: 155mm;
+    text-wrap: pretty;
+  }
+  .em-resumo .er-body strong {
+    font-style: normal;
+    font-family: var(--t-body);
+    font-weight: 700;
+    color: var(--gold-deep);
+    letter-spacing: -0.005em;
+  }
+
+  /* Live banner on support page */
+  .live-banner {
+    margin: 4mm 0;
+    padding: 6mm 7mm;
+    background: linear-gradient(135deg, var(--ink) 0%, #1a1610 100%);
+    border-radius: 6px;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .live-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 60% at 90% 50%, rgba(201,162,39,0.18), transparent 60%);
+  }
+  .live-banner > * { position: relative; }
+  .live-banner .live-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--t-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3mm;
+  }
+  .live-banner .live-tag::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold-glow);
+    box-shadow: 0 0 8px var(--gold);
+  }
+  .live-banner h3 {
+    font-family: var(--t-display-serif);
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 0 0 3mm;
+    color: var(--cream);
+    max-width: 110mm;
+  }
+  .live-banner p {
+    font-family: var(--t-body);
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--gold-soft);
+    margin: 0;
+    max-width: 130mm;
+  }
+
+  /* Risk example highlight */
+  .risk-example {
+    margin: 4mm 0;
+    padding: 6mm 7mm;
+    background: linear-gradient(135deg, #F4ECD7 0%, #ECE2C2 100%);
+    border-radius: 6px;
+    border-left: 2px solid var(--gold-deep);
+    font-family: var(--t-body);
+  }
+  .risk-example .rt {
+    font-family: var(--t-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 3mm;
+  }
+  .risk-example .rb {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .risk-example .rb b { color: var(--ink); }
+  .risk-example .rb .gold {
+    font-family: var(--t-display-sans);
+    font-weight: 800;
+    font-style: italic;
+    color: var(--gold-deep);
+  }
+</style>
+</head>
+<body>
+
+<div class="stack">
+
+  <!-- ============================================================
+       Designer notes — só na tela
+       ============================================================ -->
+  <div class="note-bar">
+    <h4>Iteração 3 · Documento completo, 20 páginas</h4>
+    Sistema inteiro montado: capa + carta + sessão (timeline) + 4 passos com divisores escuros + missões com banner $200 + 12 FAQ em grade + suporte com lives + disclaimer. Tudo o que está como <span class="ph" style="font-size:9px">[ INSERIR ... ]</span> com fundo dourado tracejado é placeholder pro Marcos plugar (UID Julia, WhatsApp SDR, links de grupo). Link de parceria <code>bingx.com/partner/Juliajfn</code> já está fixado.
+  </div>
+
+  <!-- ============================================================
+       PÁGINA 1 · CAPA
+       ============================================================ -->
+  <section class="page dark cover" data-screen-label="01 Capa">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <header class="cover-top">
+      <div class="cover-wordmark">
+        <span class="dot"></span>
+        <span class="label">Turma FN &nbsp;·&nbsp; Onboarding BingX</span>
+      </div>
+      <div class="cover-meta">
+        <b>v1.0</b> &nbsp;·&nbsp; Maio 2026<br>
+        Edição da Aluna
+      </div>
+    </header>
+
+    <div class="cover-mid">
+      <img class="logo-jfn" src="assets/jfn-logo.jpeg" alt="Logo Julia FN" />
+
+      <div class="cover-eyebrow">Capítulo 00 · Módulo Zero</div>
+
+      <h1 class="cover-title">
+        <span>Bem&#8209;vinda</span>
+        <span class="gold-line">à Turma FN</span>
+      </h1>
+
+      <div class="cover-rule"></div>
+
+      <p class="cover-subtitle">
+        Seu guia completo de como criar conta, depositar via&nbsp;PIX e ativar o CopyTrading — em cerca de quarenta minutos.
+      </p>
+
+      <div class="cover-stats">
+        <div class="cover-stat">
+          <div class="num">04</div>
+          <div class="lbl">Passos</div>
+        </div>
+        <div class="cover-stat">
+          <div class="num">~40<span style="font-size:13px">min</span></div>
+          <div class="lbl">Sessão</div>
+        </div>
+        <div class="cover-stat">
+          <div class="num">$200<span style="font-size:13px">USDT</span></div>
+          <div class="lbl">Em bônus</div>
+        </div>
+        <div class="cover-stat">
+          <div class="num">12</div>
+          <div class="lbl">FAQ</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="cover-bottom">
+      <div class="cover-bottom-left">
+        Documento interno da Turma FN<br>
+        <b>Confidencial</b> · Não redistribuir
+      </div>
+      <div class="cover-partnership">
+        <div class="by">Em parceria oficial</div>
+        <div class="who">Julia FN <span class="x">×</span> BingX</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 2 · UMA PALAVRA DA JULIA (carta de boas-vindas)
+       ============================================================ -->
+  <section class="page light" data-screen-label="02 Carta da Julia">
+    <span class="quote-mark">&ldquo;</span>
+
+    <header class="page-header">
+      <div class="crumb">Módulo Zero &nbsp;·&nbsp; <b>Carta da Julia</b></div>
+      <div class="folio">01</div>
+    </header>
+
+    <div class="section-eyebrow">Uma palavra da Julia</div>
+
+    <h1 class="editorial">
+      Antes de qualquer aula, qualquer trade,<br>
+      <span class="gold">qualquer coisa</span> — lê isso até o final.
+    </h1>
+
+    <p class="body lede-strong">
+      <em>Oi, sou a Julia.</em> Esse documento não é decoração — é o que vai garantir que cê tá com a conta funcionando, dinheiro depositado e o CopyTrading rodando.
+    </p>
+
+    <p class="body">
+      Eu sei que tem gente aqui que <strong>nunca usou exchange</strong>. Que nunca fez um PIX em cripto. Que tá com medo. Tá tudo bem. Por isso a gente desenhou esse guia <strong>assumindo que cê não sabe nada</strong> — porque a maioria não sabe mesmo, e fingir que sabe é o que faz a pessoa desistir antes de começar.
+    </p>
+
+    <p class="body" style="margin-top:5mm; margin-bottom: 3mm;">
+      <strong>Três coisas pra cê guardar antes de virar a página:</strong>
+    </p>
+
+    <ul class="arrow-list">
+      <li>
+        <span class="arrow">→</span>
+        <span><b>Vai com calma.</b> Cripto não vai a lugar nenhum. Faz cada passo no seu tempo — sem pressa, sem comparação.</span>
+      </li>
+      <li>
+        <span class="arrow">→</span>
+        <span><b>Começa com pouco.</b> Eu repito muito isso porque é o erro mais comum: gente que entra com tudo no primeiro mês.</span>
+      </li>
+      <li>
+        <span class="arrow">→</span>
+        <span><b>Pergunta.</b> Tem suporte no WhatsApp, moderadora no grupo, comunidade ativa. Usa.</span>
+      </li>
+    </ul>
+
+    <div class="bora-finale">
+      <p class="bora">Bora?</p>
+      <div class="bora-meta">
+        <b>— Julia</b><br>
+        Trader · Julia FN · Módulo Zero v1.0
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 3 · SESSÃO DE ONBOARDING (timeline)
+       ============================================================ -->
+  <section class="page light" data-screen-label="03 Sessão de onboarding">
+    <header class="page-header">
+      <div class="crumb">Módulo Zero &nbsp;·&nbsp; <b>Sessão de Onboarding</b></div>
+      <div class="folio">02</div>
+    </header>
+
+    <div class="section-eyebrow">Sua sessão de onboarding</div>
+
+    <h1 class="editorial">Tudo em ~40 minutos.
+</h1>
+
+    <p class="body" style="max-width:160mm">A ideia é simples: Faz tudo de uma vez, e termina pronto para operar. A única coisa que NÃO depende de você é a aprovação do KYC (24–48h da BingX). Cê manda a documentação no início e segue para os outros passos sabendo que o KYC roda em paralelo.</p>
+
+    <div class="callout time">
+      <span class="icon">⏱</span>
+      <span class="ctitle">Tempo realista</span>
+      <p>Cerca de <strong>40 minutos ativos</strong>. O KYC é o único bloqueador externo — você manda no início e tudo o mais segue em paralelo.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-stage">Etapa<br><b>01</b><span class="time">~10 min</span></div>
+        <div class="tl-body">
+          <h4>Cadastro + KYC enviado</h4>
+          <p>Criar conta pelo link da Julia. Mandar documento e selfie. Configurar 2FA. Salvar UID.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-stage">Etapa<br><b>02</b><span class="time">~5 min</span></div>
+        <div class="tl-body">
+          <h4>Depósito via PIX</h4>
+          <p>Fazer o primeiro depósito (mínimo 50 USDT para destravar bônus — ver Missões). Conferir saldo.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-stage">Etapa<br><b>03</b><span class="time">~15 min</span></div>
+        <div class="tl-body">
+          <h4>Ativar CopyTrading</h4>
+          <p>Acessar página da Julia FN. Configurar gestão de risco. Ativar.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-stage">Depois<br><b>04</b><span class="time">5 min/sem</span></div>
+        <div class="tl-body">
+          <h4>Acompanhar (1x por semana)</h4>
+          <p>Observar a curva. NÃO mexer minuto a minuto. Anotar dúvidas pra perguntar no grupo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <span class="icon">💡</span>
+      <span class="ctitle">E se o KYC demorar?</span>
+      <p>Sem problema. Você manda a documentação na Etapa 1 e pode até iniciar o cadastro do depósito enquanto espera. Mas só consegue depositar e operar depois que a BingX aprovar o KYC (até 48h).</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 4 · DIVISOR — PASSO 01
+       ============================================================ -->
+  <section class="page dark divider" data-screen-label="04 Divisor Passo 1">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <header class="divider-top">
+      <div class="divider-eyebrow">Módulo Zero &nbsp;·&nbsp; 01 de 04</div>
+      <div class="divider-folio">v1.0 · folio 03</div>
+    </header>
+
+    <div class="divider-mid">
+      <div class="step-bignum">01</div>
+      <div class="divider-title-block">
+        <div class="divider-tag">Passo um</div>
+        <h2 class="divider-title">Criar sua<br>conta BingX</h2>
+        <p class="divider-sub">É a base de tudo. Sem conta criada e KYC aprovado, cê não deposita, não opera, não ativa Copy.</p>
+      </div>
+    </div>
+
+    <footer class="divider-bottom">
+      <div class="toc-list">
+        <div class="toc-item"><b>1.1</b>Site oficial</div>
+        <div class="toc-item"><b>1.2</b>Cadastro</div>
+        <div class="toc-item"><b>1.3</b>KYC</div>
+        <div class="toc-item"><b>1.4</b>2FA + UID</div>
+      </div>
+      <div class="divider-folio" style="opacity:.5">~10 min ativos</div>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 5 · PASSO 1.1 + 1.2
+       ============================================================ -->
+  <section class="page light" data-screen-label="05 Passo 1 — site + cadastro">
+    <header class="page-header">
+      <div class="crumb">Passo 1 &nbsp;·&nbsp; <b>Criar conta BingX</b></div>
+      <div class="folio">04</div>
+    </header>
+
+    <h2 class="subheading"><span class="num">1.1</span>Acessar o site oficial</h2>
+    <p class="body">Use <strong>SOMENTE</strong> o link oficial da Julia. Qualquer outro link te tira do programa da Turma FN — você perde voucher e benefícios.</p>
+    <div class="url-chip">https://bingx.com/partner/Juliajfn</div>
+
+    <div class="callout warn">
+      <span class="icon">⚠</span>
+      <span class="ctitle">Atenção — link oficial</span>
+      <p>Se cê se cadastrar por outro link, fica fora do programa da Turma FN. Não dá pra "vincular depois" — tem que ser por esse link.</p>
+    </div>
+
+    <h2 class="subheading"><span class="num">1.2</span>Cadastro passo a passo</h2>
+    <div class="steps">
+      <div class="step-card">
+        <div class="num">1</div>
+        <div class="step-content">
+          <h3>Clica em "Cadastre-se" no canto superior direito</h3>
+          <p>Vai abrir um formulário simples. Pode ser com email ou número de telefone — recomendo email, porque cê precisa dele pra recuperação.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="num">2</div>
+        <div class="step-content">
+          <h3>Preencha email + senha forte</h3>
+          <p>Sua senha precisa ter: pelo menos 8 caracteres, uma letra maiúscula, um número e um símbolo. Anota em lugar seguro — <strong>NÃO use a mesma senha do seu banco ou email principal</strong>.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="num">3</div>
+        <div class="step-content">
+          <h3>Confirma o email</h3>
+          <p>A BingX manda um link de confirmação. Abre o email, clica no link, volta pra BingX. Pronto — conta criada, mas ainda não dá pra operar (precisa do KYC).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot filled">
+      <img src="assets/print-cadastro-bingx.png" alt="Tela inicial da BingX com o botão Cadastre-se em destaque no canto superior direito" />
+      <div class="shot-caption"><b>Print ·</b> Botão "Cadastre-se" no topo direito da BingX</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 6 · PASSO 1.3 — KYC
+       ============================================================ -->
+  <section class="page light" data-screen-label="06 Passo 1 — KYC">
+    <header class="page-header">
+      <div class="crumb">Passo 1 &nbsp;·&nbsp; <b>KYC (verificação)</b></div>
+      <div class="folio">05</div>
+    </header>
+
+    <h2 class="subheading"><span class="num">1.3</span>KYC — verificação de identidade</h2>
+    <p class="body">
+      <strong>KYC</strong> é "Know Your Customer" — é a forma da BingX cumprir a lei brasileira. Sem isso, cê não deposita, não saca, não opera. Demora 24–48h pra aprovar. <strong>Faz agora pra não atrasar.</strong>
+    </p>
+
+    <p class="body" style="margin-bottom:2mm"><strong>Você vai precisar:</strong></p>
+    <ul class="arrow-list">
+      <li><span class="arrow">→</span><span><b>RG ou CNH</b> em mãos (frente e verso, foto nítida)</span></li>
+      <li><span class="arrow">→</span><span><b>Celular com câmera</b> funcionando (vai fazer selfie)</span></li>
+      <li><span class="arrow">→</span><span><b>Ambiente com luz boa</b> — sem contra-luz, sem sombra no documento</span></li>
+    </ul>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="num">1</div>
+        <div class="step-content">
+          <h3>Menu → Verificação</h3>
+          <p>No menu superior, vai em "Verificação de identidade" ou "KYC". Aparece o nível 1 e o nível 2 — cê quer chegar pelo menos no <strong>nível 1</strong>.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="num">2</div>
+        <div class="step-content">
+          <h3>Foto do documento</h3>
+          <p>Foto da frente. Foto do verso. O app valida automaticamente se está legível. Se borrar, refaz.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="num">3</div>
+        <div class="step-content">
+          <h3>Selfie / liveness</h3>
+          <p>Cê vai aparecer no vídeo e seguir as instruções (mexer a cabeça, sorrir). É rápido. O sistema compara seu rosto com o documento.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout time">
+      <span class="icon">⏱</span>
+      <span class="ctitle">Tempo de aprovação</span>
+      <p>Normalmente <strong>24 a 48 horas</strong>. Você recebe um email avisando. Se passar de 72h sem retorno, abre suporte na BingX.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 7 · PASSO 1.4 — 2FA
+       ============================================================ -->
+  <section class="page light" data-screen-label="07 Passo 1 — 2FA">
+    <header class="page-header">
+      <div class="crumb">Passo 1 &nbsp;·&nbsp; <b>2FA + segurança</b></div>
+      <div class="folio">06</div>
+    </header>
+
+    <h2 class="subheading"><span class="num">1.4</span>2FA — autenticação em dois fatores</h2>
+    <p class="body lede-strong">
+      Isso aqui é o que vai te proteger se alguém tentar invadir sua conta. <em>NÃO PULE.</em>
+    </p>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="num">1</div>
+        <div class="step-content">
+          <h3>Baixa um app de autenticação</h3>
+          <p>Google Authenticator ou Authy. Ambos gratuitos, na App Store ou Play Store.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="num">2</div>
+        <div class="step-content">
+          <h3>Menu BingX → Segurança → 2FA</h3>
+          <p>Vai aparecer um QR code. Abre o app de autenticação no celular, escaneia o QR. Pronto.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="num">3</div>
+        <div class="step-content">
+          <h3>SALVE os códigos de backup</h3>
+          <p>A BingX te dá uma lista de 8–10 códigos. Anota num papel, guarda num cofre, salva num cofre digital. Se cê perder o celular, é com esses códigos que cê entra na conta de volta.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot filled compact">
+      <img src="assets/print-centro-seguranca.png" alt="Centro de Segurança da BingX mostrando nível Moderada com Google Authenticator ativado" />
+      <div class="shot-caption"><b>Print ·</b> Centro de Segurança — com 2FA ativado, contém nível "Moderada" (mínimo pra liberar depósito)</div>
+    </div>
+
+    <div class="callout crit">
+      <span class="icon" style="color:var(--gold)">🛡</span>
+      <span class="ctitle">Crítico — não recuperável</span>
+      <p>Sem 2FA configurado e <strong>sem os códigos de backup salvos</strong>, você corre risco de perder acesso definitivo à conta se trocar de celular. A BingX <strong>NÃO RECUPERA</strong> isso por suporte.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 8 · DIVISOR — PASSO 02
+       ============================================================ -->
+  <section class="page dark divider" data-screen-label="08 Divisor Passo 2">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <header class="divider-top">
+      <div class="divider-eyebrow">Módulo Zero &nbsp;·&nbsp; 02 de 04</div>
+      <div class="divider-folio">v1.0 · folio 07</div>
+    </header>
+
+    <div class="divider-mid">
+      <div class="step-bignum">02</div>
+      <div class="divider-title-block">
+        <div class="divider-tag">Passo dois</div>
+        <h2 class="divider-title">Seu primeiro<br>depósito via PIX</h2>
+        <p class="divider-sub">Aqui é onde dinheiro real entra no jogo. Lê com calma, não pula etapas.</p>
+      </div>
+    </div>
+
+    <footer class="divider-bottom">
+      <div class="toc-list">
+        <div class="toc-item"><b>2.1</b>Quanto depositar</div>
+        <div class="toc-item"><b>2.2</b>Passo a passo</div>
+        <div class="toc-item"><b>2.3</b>Como sacar</div>
+        <div class="toc-item"><b>2.4</b>3 erros comuns</div>
+      </div>
+      <div class="divider-folio" style="opacity:.5">~5 min ativos</div>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 9 · PASSO 2.1 + 2.2
+       ============================================================ -->
+  <section class="page light" data-screen-label="09 Passo 2 — quanto + como depositar">
+    <header class="page-header">
+      <div class="crumb">Passo 2 &nbsp;·&nbsp; <b>Depósito via PIX</b></div>
+      <div class="folio">08</div>
+    </header>
+
+    <h2 class="subheading"><span class="num">2.1</span>Quanto depositar inicialmente</h2>
+
+    <div class="callout tip">
+      <span class="icon">💰</span>
+      <span class="ctitle">Recomendação da Julia</span>
+      <p><strong>R$ 250</strong> no primeiro depósito (≈ 50 USDT no câmbio atual). É o valor que destrava o Bônus de $50 USDT da Missão 2 e ainda é uma banca de aprendizado segura. <strong>NUNCA</strong> mais do que dá pra perder — cripto é volátil, você pode perder, e perder de verdade.</p>
+    </div>
+
+    <h2 class="subheading"><span class="num">2.2</span>Passo a passo do depósito</h2>
+
+    <div class="shot filled" style="max-width: 110mm; margin: 4mm auto">
+      <img src="assets/print-deposito-fiduciario.png" alt="Menu Comprar Cripto da BingX com Depósito Fiduciário destacado" />
+      <div class="shot-caption"><b>Print ·</b> Menu "Comprar Cripto" com a opção <b>Depósito Fiduciário</b> em destaque</div>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="num">1</div>
+        <div class="step-content"><h3>Ativos → Depositar</h3><p>No menu principal, clica em <strong>"Comprar Cripto"</strong> e depois em <strong>"Depósito Fiduciário"</strong>.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="num">2</div>
+        <div class="step-content"><h3>Selecionar BRL (Real)</h3><p>Tem várias moedas. Cê quer a <strong>Real Brasileiro (BRL)</strong>. Não confunda com USDT, USDC ou outras.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="num">3</div>
+        <div class="step-content"><h3>Selecionar PIX</h3><p>Vai aparecer opções: PIX, TED, boleto. <strong>SEMPRE escolha PIX</strong>. É instantâneo e funciona com qualquer banco.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="num">4</div>
+        <div class="step-content"><h3>Gerar QR Code ou Copia-e-Cola</h3><p>A BingX gera um QR (cê escaneia com o app do banco) ou um código "Copia-e-Cola". Os dois funcionam igual.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="num">5</div>
+        <div class="step-content"><h3>Fazer o PIX no seu banco</h3><p>Abre o app do seu banco, vai em PIX, cola o código ou escaneia o QR. Confirma o valor. Confirma o PIX. Pronto.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="num">6</div>
+        <div class="step-content"><h3>Conferir o saldo na BingX</h3><p>Volta pra BingX. Em alguns segundos, o saldo aparece. Se demorar mais de 10 minutos, abre suporte.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 10 · PASSO 2.3 + 2.4
+       ============================================================ -->
+  <section class="page light" data-screen-label="10 Passo 2 — sacar + erros">
+    <header class="page-header">
+      <div class="crumb">Passo 2 &nbsp;·&nbsp; <b>Saque + erros comuns</b></div>
+      <div class="folio">09</div>
+    </header>
+
+    <div class="callout warn">
+      <span class="icon">⚠</span>
+      <span class="ctitle">Atenção — erro mais comum</span>
+      <p>O nome do PIX TEM que ser <strong>o mesmo nome que cê cadastrou na BingX</strong>. PIX da conta da sua mãe, marido ou terceiro: a BingX <strong>REJEITA automaticamente</strong> e o dinheiro volta. Sempre do seu próprio nome.</p>
+    </div>
+
+    <h2 class="subheading"><span class="num">2.3</span>Como sacar de volta (importante!)</h2>
+    <p class="body">Antes mesmo de operar, é bom cê saber que consegue tirar o dinheiro. Isso reduz ansiedade e dá segurança.</p>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="num">1</div>
+        <div class="step-content"><h3>Visão Geral → Converter → Sacar</h3><p>Converte seu USDT em BRL e segue pra opção de saque por PIX.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="num">2</div>
+        <div class="step-content"><h3>Inserir sua chave PIX</h3><p>CPF, email ou chave aleatória. <strong>SEMPRE em seu nome</strong> (igual ao cadastro BingX).</p></div>
+      </div>
+      <div class="step-card">
+        <div class="num">3</div>
+        <div class="step-content"><h3>Confirmar 2FA + valor</h3><p>A BingX pede o código do app de autenticação. Insere o valor. Confirma.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="num">4</div>
+        <div class="step-content"><h3>Aguardar</h3><p>Primeira saída pode demorar (validação automática). Próximas: poucos minutos.</p></div>
+      </div>
+    </div>
+
+    <h2 class="subheading"><span class="num">2.4</span>Os 3 erros mais comuns</h2>
+    <table class="tbl">
+      <thead><tr><th style="width:32%">Problema</th><th>Solução</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Nome divergente</td>
+          <td>PIX foi da conta de outra pessoa. A BingX rejeita automaticamente. Faça SEMPRE do seu próprio nome.</td>
+        </tr>
+        <tr>
+          <td>Saldo não aparece</td>
+          <td>Confira se foi PIX (não TED). Confira se a moeda escolhida foi BRL. Se passou de 10 min, abra suporte.</td>
+        </tr>
+        <tr>
+          <td>Saldo apareceu mas não vejo na conta de trade</td>
+          <td>A BingX tem 'conta spot' e 'conta de futuros'. Cê precisa transferir entre elas. Menu Ativos → Transferir interna.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 11 · DIVISOR — PASSO 03
+       ============================================================ -->
+  <section class="page dark divider" data-screen-label="11 Divisor Passo 3">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <header class="divider-top">
+      <div class="divider-eyebrow">Módulo Zero &nbsp;·&nbsp; 03 de 04</div>
+      <div class="divider-folio">v1.0 · folio 10</div>
+    </header>
+
+    <div class="divider-mid">
+      <div class="step-bignum">03</div>
+      <div class="divider-title-block">
+        <div class="divider-tag">Passo três</div>
+        <h2 class="divider-title">Ativar o CopyTrading<br>com a Julia</h2>
+        <p class="divider-sub">A operação real da Julia, replicada na sua conta — proporcional ao que cê configurar. Quando ela acerta, você acerta. Quando ela erra, você erra.</p>
+      </div>
+    </div>
+
+    <footer class="divider-bottom">
+      <div class="toc-list">
+        <div class="toc-item"><b>3.1</b>O que é Copy</div>
+        <div class="toc-item"><b>3.2</b>Ativar</div>
+        <div class="toc-item"><b>3.3</b>Gestão de risco</div>
+        <div class="toc-item"><b>3.4</b>Acompanhar</div>
+        <div class="toc-item"><b>3.5</b>Expectativas</div>
+      </div>
+      <div class="divider-folio" style="opacity:.5">~15 min ativos</div>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 12 · PASSO 3.1 + 3.2
+       ============================================================ -->
+  <section class="page light" data-screen-label="12 Passo 3 — o que é + ativar">
+    <header class="page-header">
+      <div class="crumb">Passo 3 &nbsp;·&nbsp; <b>CopyTrading</b></div>
+      <div class="folio">11</div>
+    </header>
+
+    <div class="callout warn">
+      <span class="icon">⚠</span>
+      <span class="ctitle">Antes de começar — aviso de risco</span>
+      <p>Operações em cripto envolvem <strong>alto risco de perda total do capital investido</strong>. Performance passada não garante resultado futuro. CopyTrading replica as operações reais da Julia — quando ela acerta, você acerta; quando ela erra, você erra. Você é o único responsável pela sua decisão de operar.</p>
+    </div>
+
+    <h2 class="subheading"><span class="num">3.1</span>O que é CopyTrading</h2>
+    <p class="body">
+      <strong>Não é robô. Não é inteligência artificial. Não é gerenciado pela BingX.</strong> CopyTrading é, literalmente: cada operação que a Julia faz na conta dela, com o dinheiro dela, copia automaticamente na sua conta — proporcional ao tamanho que <strong>VOCÊ</strong> configurar.
+    </p>
+    <p class="body">
+      Se ela acertar, você acerta (proporcionalmente). Se ela errar, você erra (proporcionalmente). <strong>Vai ter operação ruim. Vai ter semana ruim.</strong> Faz parte.
+    </p>
+
+    <h2 class="subheading"><span class="num">3.2</span>Ativando o CopyTrading</h2>
+    <div class="steps">
+      <div class="step-card">
+        <div class="num">1</div>
+        <div class="step-content"><h3>Menu principal → CopyTrading</h3><p>Geralmente fica na barra superior. Se não achar, busca por "Copy" na busca interna.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="num">2</div>
+        <div class="step-content">
+          <h3>Buscar pela Julia FN pelo UID oficial</h3>
+          <p>Use o UID oficial: <span class="ph">[ INSERIR UID DA JULIA ]</span>. <strong>NÃO use a busca por nome</strong> — tem gente se passando pela Julia. Sempre o UID.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="num">3</div>
+        <div class="step-content"><h3>Clica em "Copiar" / "Seguir"</h3><p>Vai abrir uma tela de configuração — esse é o passo mais importante. Próxima seção: gestão de risco.</p></div>
+      </div>
+    </div>
+
+    <div class="callout crit">
+      <span class="icon" style="color:var(--gold)">🛡</span>
+      <span class="ctitle">Proteção contra golpe</span>
+      <p><strong>SEMPRE confirme o UID da Julia.</strong> Existem perfis falsos. O UID oficial está sempre no Módulo Zero (esse documento) e nos canais oficiais — em nenhum outro lugar.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 13 · PASSO 3.3 — Gestão de risco
+       ============================================================ -->
+  <section class="page light" data-screen-label="13 Passo 3 — gestão de risco">
+    <header class="page-header">
+      <div class="crumb">Passo 3 &nbsp;·&nbsp; <b>Gestão de risco</b></div>
+      <div class="folio">12</div>
+    </header>
+
+    <h2 class="subheading"><span class="num">3.3</span>Gestão de risco — NÃO pula isso</h2>
+    <p class="body lede-strong">
+      Esse é o passo onde <em>9 em cada 10 iniciantes erram.</em> Se cê configurar errado aqui, pode perder muito mais do que pretendia. Lê com atenção.
+    </p>
+
+    <table class="tbl risk">
+      <thead><tr><th>Configuração</th><th>Recomendação</th><th>Por quê</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>% por trade</td>
+          <td>5–10% da banca</td>
+          <td>Se a Julia errar 5 vezes seguidas (pode acontecer), cê ainda tem 50%+ da banca pra recuperar.</td>
+        </tr>
+        <tr>
+          <td>Stop Loss total</td>
+          <td>20–30% máximo</td>
+          <td>É o limite que cê aceita perder ANTES do sistema parar de copiar automaticamente. Protege contra dia muito ruim.</td>
+        </tr>
+        <tr>
+          <td>Capital alocado</td>
+          <td>50–70% da banca</td>
+          <td>Deixa 30–50% fora do Copy. Pra emergência, pra entrar em outras coisas, pra dormir tranquilo.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="risk-example">
+      <div class="rt">📉 &nbsp; Exemplo concreto</div>
+      <p class="rb">Você depositou <b>R$500</b>. Configura <span class="gold">5% por trade</span> = <b>R$25 por operação</b>. Configura <span class="gold">Stop Loss 25%</span> = se a banca cair pra <b>R$375</b>, o sistema para de copiar e te avisa. Isso te protege de quebrar a conta inteira num dia ruim.</p>
+    </div>
+
+    <div class="callout warn">
+      <span class="icon">⚠</span>
+      <span class="ctitle">Não pule essa tela</span>
+      <p>Se você apertar "Confirmar" sem mexer nos campos, vai com o default da BingX — que NÃO é o que a Julia recomenda. Ajusta os 3 campos acima antes de salvar.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 14 · PASSO 3.4 + 3.5
+       ============================================================ -->
+  <section class="page light" data-screen-label="14 Passo 3 — acompanhar + expectativas">
+    <header class="page-header">
+      <div class="crumb">Passo 3 &nbsp;·&nbsp; <b>Acompanhar + expectativas</b></div>
+      <div class="folio">13</div>
+    </header>
+
+    <h2 class="subheading"><span class="num">3.4</span>Como acompanhar, pausar e sair</h2>
+    <ul class="arrow-list">
+      <li><span class="arrow">→</span><span><b>Tela de performance.</b> Mostra todas as operações copiadas, lucro/prejuízo e % atual.</span></li>
+      <li><span class="arrow">→</span><span><b>Pausar.</b> Cê pode pausar a qualquer momento, sem multa e sem fidelidade. Botão grande, claro.</span></li>
+      <li><span class="arrow">→</span><span><b>Sair.</b> Clicando em "Parar de copiar", cê encerra a relação. O que está aberto fecha pela sua mão depois.</span></li>
+      <li><span class="arrow">→</span><span><b>Histórico.</b> Tudo fica registrado. Cê consegue ver cada trade da Julia que foi copiado em você.</span></li>
+    </ul>
+
+    <h2 class="subheading"><span class="num">3.5</span>Expectativas — lê com calma</h2>
+    <p class="body">Antes de operar, alinha a cabeça:</p>
+    <ul class="arrow-list">
+      <li><span class="arrow">→</span><span>Vai ter dia bom. Vai ter dia ruim. Vai ter <b>semana ruim</b>. É normal.</span></li>
+      <li><span class="arrow">→</span><span><b>NÃO olha minuto a minuto pro saldo.</b> Isso destrói psicológico e faz cê decidir errado.</span></li>
+      <li><span class="arrow">→</span><span>Pensa em janelas de <b>semanas</b>, não horas. Olha a curva no fim de cada semana, faz um balanço, segue.</span></li>
+      <li><span class="arrow">→</span><span>Quem fica olhando a cada 5 minutos abandona em 3 dias. <b>Quem olha 1x por semana fica anos.</b></span></li>
+    </ul>
+
+    <div class="callout tip">
+      <span class="icon">🧘</span>
+      <span class="ctitle">Regra de ouro</span>
+      <p>Se o saldo do dia te tira o sono, sua configuração tá muito alta. <strong>Reduz % por trade.</strong> O objetivo é dormir tranquilo, não ficar olhando gráfico de madrugada.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 15 · DIVISOR — PASSO 04 (MISSÕES)
+       ============================================================ -->
+  <section class="page dark divider" data-screen-label="15 Divisor Passo 4 — Missões">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <header class="divider-top">
+      <div class="divider-eyebrow">Módulo Zero &nbsp;·&nbsp; 04 de 04</div>
+      <div class="divider-folio">v1.0 · folio 14</div>
+    </header>
+
+    <div class="divider-mid">
+      <div class="step-bignum">04</div>
+      <div class="divider-title-block">
+        <div class="divider-tag">Passo quatro · Bônus</div>
+        <h2 class="divider-title">Suas missões do<br>Bônus BingX</h2>
+        <p class="divider-sub">Até <strong style="color:var(--gold-glow)">$200 USDT</strong> em voucher de bônus — creditado automático, sem código pra aplicar, conforme cê cumpre as 4 missões.</p>
+      </div>
+    </div>
+
+    <footer class="divider-bottom">
+      <div class="toc-list">
+        <div class="toc-item"><b>M1</b>KYC · $20</div>
+        <div class="toc-item"><b>M2</b>Depósito · $50</div>
+        <div class="toc-item"><b>M3</b>1º trade · $50</div>
+        <div class="toc-item"><b>M4</b>Volume · $100</div>
+      </div>
+      <div class="divider-folio" style="opacity:.5">automático</div>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 16 · MISSÕES — detalhe
+       ============================================================ -->
+  <section class="page light" data-screen-label="16 Missões BingX">
+    <header class="page-header">
+      <div class="crumb">Passo 4 &nbsp;·&nbsp; <b>Missões do Bônus BingX</b></div>
+      <div class="folio">15</div>
+    </header>
+
+    <div class="mission-banner">
+      <div>
+        <div class="mb-label">🎁 Bônus total disponível</div>
+        <p class="mb-title">Cumprindo as 4 missões, cê leva até $200 USDT em voucher, direto na sua conta.</p>
+      </div>
+      <div class="mb-prize">$200<span class="unit">USDT</span></div>
+    </div>
+
+    <p class="body">
+      Cê <strong>NÃO precisa aplicar nenhum código</strong>. O bônus funciona por missões: cê se cadastrou pelo link da Julia, e conforme cumpre cada missão, a recompensa é creditada automaticamente.
+    </p>
+
+    <div class="missions">
+      <div class="mission-card">
+        <div class="m-num">1</div>
+        <div class="m-body"><h4>Verificação KYC</h4><p>Concluir o KYC (já feito na Etapa 1 da sessão de onboarding).</p></div>
+        <div class="m-prize">$20<span class="unit">USDT</span></div>
+      </div>
+      <div class="mission-card">
+        <div class="m-num">2</div>
+        <div class="m-body"><h4>Primeiro depósito ≥ 50 USDT</h4><p>Depositar pelo menos 50 USDT (≈ R$ 250 no câmbio atual).</p></div>
+        <div class="m-prize">$50<span class="unit">USDT</span></div>
+      </div>
+      <div class="mission-card">
+        <div class="m-num">3</div>
+        <div class="m-body"><h4>Primeiro trade de futuros ≥ 50 USDT</h4><p>Fazer pelo menos 1 operação no mercado de futuros com volume ≥ 50 USDT.</p></div>
+        <div class="m-prize">$50<span class="unit">USDT</span></div>
+      </div>
+      <div class="mission-card">
+        <div class="m-num">4</div>
+        <div class="m-body"><h4>Volume acumulado de futuros ≥ 10.000 USDT</h4><p>Acumular 10.000 USDT em volume de futuros ao longo do tempo.</p></div>
+        <div class="m-prize">$100<span class="unit">USDT</span></div>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <span class="icon">🟢</span>
+      <span class="ctitle">Realista — cê consegue</span>
+      <p>Missões 1, 2 e 3 — total <strong>$120 USDT</strong>. São fáceis de cumprir nos primeiros dias se cê seguir a sessão direitinho. Considere esse o seu bônus REAL do programa.</p>
+    </div>
+
+    <div class="callout warn">
+      <span class="icon">🟡</span>
+      <span class="ctitle">Honestidade sobre a Missão 4</span>
+      <p>Os $100 da Missão 4 exigem 10.000 USDT (≈ R$ 50 mil) em volume acumulado de futuros. Pra banca de R$ 250–500, isso significa <strong>muita operação ou alavancagem alta</strong>. Não conte com esse valor no curto prazo. Se chegar, ótimo. Se não chegar, é normal.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 17 · FAQ — parte 1
+       ============================================================ -->
+  <section class="page light" data-screen-label="17 FAQ parte 1">
+    <header class="page-header">
+      <div class="crumb">Módulo Zero &nbsp;·&nbsp; <b>FAQ — parte 1 de 2</b></div>
+      <div class="folio">16</div>
+    </header>
+
+    <div class="section-eyebrow">Perguntas frequentes</div>
+    <h1 class="editorial" style="font-size:48px; margin-bottom:8mm">
+      As dúvidas que <span class="gold">todo mundo</span> faz primeiro.
+    </h1>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <p class="q"><span>Posso perder dinheiro?</span></p>
+        <p class="a"><span>Sim. Cripto envolve risco real de perda total do capital investido. Por isso a Julia recomenda começar pequeno (R$100–250) e configurar gestão de risco no CopyTrading.</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><span>Quanto tempo até começar a ver resultado?</span></p>
+        <p class="a"><span>Depende totalmente das condições de mercado. Pode ser semana 1, pode ser mês 3. Quem espera resultado em 24h se decepciona. Pensa em semanas e meses.</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><span>E se eu não souber o que fazer durante uma operação?</span></p>
+        <p class="a"><span>Cê não precisa fazer nada — o CopyTrading copia automaticamente. Sua única tarefa é configurar a gestão de risco antes e acompanhar (sem interferir).</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><span>Como saco meu dinheiro?</span></p>
+        <p class="a"><span>Ativos → Sacar → BRL → PIX. Cai na sua chave PIX em poucos minutos. A primeira saída pode demorar um pouco mais por validação automática.</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><span>E se eu mudar de ideia? Posso parar?</span></p>
+        <p class="a"><span>Sim, a qualquer momento. Pausar e parar são botões dentro do CopyTrading. Sem multa, sem fidelidade.</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><span>Preciso pagar alguma coisa pra usar a BingX?</span></p>
+        <p class="a"><span>Não. A conta na BingX é gratuita. Cê só paga as fees padrão de cada operação (pequenas, descontadas automaticamente). O voucher da Turma FN dá benefícios extras.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 18 · FAQ — parte 2
+       ============================================================ -->
+  <section class="page light" data-screen-label="18 FAQ parte 2">
+    <header class="page-header">
+      <div class="crumb">Módulo Zero &nbsp;·&nbsp; <b>FAQ — parte 2 de 2</b></div>
+      <div class="folio">17</div>
+    </header>
+
+    <div class="section-eyebrow">Perguntas frequentes · continuação</div>
+    <h1 class="editorial" style="font-size:48px; margin-bottom:8mm">
+      Conta antiga, golpes,<br>
+      <span class="gold">bônus &amp; perda de celular.</span>
+    </h1>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <p class="q"><span>Posso usar a conta BingX que já tenho?</span></p>
+        <p class="a"><span>Não. Cê precisa criar uma conta nova pelo link oficial da Julia. Conta antiga não fica vinculada ao programa — cê fica fora das missões e perde até $200 USDT em bônus.</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><span>Como recebo o bônus de $200 USDT?</span></p>
+        <p class="a"><span>Não é um código pra aplicar — é automático. Cê se cadastra pelo link, cumpre cada missão (KYC, depósito, primeiro trade, volume) e o USDT cai direto na sua conta. Acompanhe em "Recompensas Individuais" dentro da BingX.</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><span>Vou receber os $200 USDT de uma vez?</span></p>
+        <p class="a"><span>Não. Cada missão libera um valor: KYC = $20, Depósito = $50, Primeiro Trade = $50, Volume 10k = $100. As 3 primeiras cê cumpre nos primeiros dias. A última só com tempo — para iniciantes, pode levar meses.</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><span>Quanto tempo demora o KYC?</span></p>
+        <p class="a"><span>Normalmente 24 a 48 horas. Se passar de 72h, abra suporte na própria BingX.</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><span>Meu PIX foi rejeitado, e agora?</span></p>
+        <p class="a"><span>Provavelmente o nome do PIX não bateu com o cadastro. O dinheiro volta automaticamente pra sua conta. Refaz o PIX da sua própria conta bancária.</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><span>Posso pedir ajuda durante o onboarding?</span></p>
+        <p class="a"><span>Sim — tem suporte no WhatsApp + moderadora no grupo da comunidade. Cê não está sozinho.</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><span>E se eu perder meu celular com o 2FA?</span></p>
+        <p class="a"><span>Aqui que os códigos de backup salvam você. Use os códigos pra entrar de volta na conta e reconfigure o 2FA num novo aparelho. Se não tiver os códigos, é problema sério.</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="q"><span>O CopyTrading é seguro?</span></p>
+        <p class="a"><span>Seguro no sentido de "funciona corretamente": sim, é um produto oficial da BingX. Seguro no sentido de "não perde dinheiro": NÃO. Trade tem risco. Quem promete "segurança" em cripto está mentindo.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 19 · SUPORTE & COMUNIDADE
+       ============================================================ -->
+  <section class="page light" data-screen-label="19 Suporte e comunidade">
+    <header class="page-header">
+      <div class="crumb">Módulo Zero &nbsp;·&nbsp; <b>Suporte &amp; comunidade</b></div>
+      <div class="folio">18</div>
+    </header>
+
+    <div class="section-eyebrow">Suporte</div>
+    <h1 class="editorial" style="font-size:52px; margin-bottom:6mm">
+      Cê não está <span class="gold">sozinho.</span>
+    </h1>
+
+    <p class="body" style="max-width:160mm">
+      A Turma FN não é só um curso — é uma comunidade ativa, com canais diferentes pra cada tipo de dúvida. <strong>Use.</strong>
+    </p>
+
+    <h2 class="subheading">Onde tirar dúvidas</h2>
+    <table class="tbl">
+      <thead><tr><th style="width:34%">Canal</th><th>Quando usar</th></tr></thead>
+      <tbody>
+        <tr><td>WhatsApp do Suporte</td><td>Dúvidas operacionais (BingX travou, KYC não aprovou, PIX não caiu). Resposta em horário comercial.</td></tr>
+        <tr><td>Grupo da comunidade</td><td>Dúvidas gerais, troca de experiência, suporte entre alunos. Moderadora online no dia a dia.</td></tr>
+        <tr><td>Grupo de sinais</td><td>Acesso exclusivo aos sinais e análises da Julia (apenas para Turma FN e quem comprou no lançamento).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="contact-strip">
+      <span class="ico">📞</span>
+      <div>
+        <div class="b1">Contatos diretos</div>
+        <div class="b2">
+          <b>WhatsApp Suporte:</b> <span class="ph">[ INSERIR NÚMERO ]</span><br>
+          <b>Grupo da comunidade:</b> <span class="ph">[ INSERIR LINK ]</span><br>
+          <b>Grupo de sinais:</b> <span class="ph">[ INSERIR LINK — apenas alunos Turma FN ]</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="live-banner">
+      <div class="live-tag">Toda semana · ao vivo</div>
+      <h3>Lives semanais com a Julia, exclusivas pra Turma FN.</h3>
+      <p>Cê recebe o link com antecedência. Use esse espaço pra perguntar — é onde as melhores dúvidas viram aprendizado pra todo mundo.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PÁGINA 20 · DISCLAIMER
+       ============================================================ -->
+  <section class="page light disclaimer" data-screen-label="20 Disclaimer legal">
+    <header class="page-header">
+      <div class="crumb">Módulo Zero &nbsp;·&nbsp; <b>Aviso legal</b></div>
+      <div class="folio">19</div>
+    </header>
+
+    <div class="section-eyebrow">Aviso legal</div>
+    <h1>Disclaimer importante — <span class="gold">leia com atenção.</span></h1>
+
+    <p>Este documento e o curso <strong>Turma FN</strong> são materiais <strong>educativos</strong>. Não constituem recomendação de investimento, oferta de valores mobiliários ou consultoria financeira personalizada.</p>
+
+    <p>Operações com criptoativos envolvem <strong>ALTO RISCO de perda total do capital investido</strong>. Performance passada não garante resultado futuro. Cada aluna é a única responsável pelas suas decisões de investimento.</p>
+
+    <p>O <strong>CopyTrading</strong> oferecido via BingX replica operações reais da Julia. Quando ela acerta, você acerta proporcionalmente. Quando ela erra, você erra proporcionalmente. Não há garantia de lucro em nenhuma circunstância.</p>
+
+    <p>A Julia e a equipe da Turma FN <strong>não são profissionais certificados pela CVM</strong> (Comissão de Valores Mobiliários) como consultores ou analistas de investimento. Para decisões financeiras importantes, procure um profissional certificado.</p>
+
+    <p>Você <strong>não deve operar com dinheiro</strong> que faça falta para sua subsistência, suas despesas básicas ou que esteja comprometido com dívidas. Comece sempre com valores que você pode perder integralmente sem comprometer sua vida financeira.</p>
+
+    <p>Ao seguir os passos deste guia, você concorda em assumir todos os riscos associados ao uso de exchanges de criptomoedas, depósitos via PIX, configurações de CopyTrading e quaisquer operações decorrentes.</p>
+
+    <div class="em-resumo">
+      <div class="er-eyebrow">🛡 &nbsp; Em resumo</div>
+      <p class="er-body"><strong>Cripto é risco.</strong> Você pode perder. Comece pequeno. Use gestão de risco. Pergunte quando tiver dúvida. Aprenda antes de aumentar valores. <strong>Quem segue isso, fica anos. Quem ignora, vai embora frustrado.</strong></p>
+    </div>
+
+    <footer style="margin-top:auto; padding-top:14mm; display:flex; justify-content:space-between; align-items:flex-end; font-family: var(--t-mono); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-low);">
+      <div>Módulo Zero · Onboarding BingX · Turma FN<br><b style="color:var(--gold-deep); font-weight:500">v1.0 · Maio 2026</b></div>
+      <div style="text-align:right">Em caso de dúvida<br>fale com o suporte</div>
+    </footer>
+  </section>
+
+</div>
+
+</body>
+</html>
